@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTS Archive - Integrantes 💜</title>
+    <style>
+        :root {
+            --purple-main: #1c0a35;
+            --purple-light: #3d1b6d;
+            --bts-accent: #bf94ff;
+            --text-light: #f5f5f5;
+            --bg-dark: #0a0314;
+            --card-bg: #140b24;
+            --border-color: #2a164d;
+            --vocal-tag: #4b2354;
+            --rap-tag: #1f3a60;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 100vh;
+        }
+
+        /* MENÚ LATERAL IZQUIERDO */
+        .nav-sidebar {
+            background-color: var(--purple-main);
+            border-right: 2px solid var(--purple-light);
+            padding: 30px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .nav-sidebar h2 {
+            color: var(--bts-accent);
+            font-size: 1.2rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--purple-light);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .nav-sidebar a {
+            text-decoration: none;
+            color: #b0a2c7;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-sidebar a:hover {
+            color: #fff;
+            background: var(--purple-light);
+            border-left-color: var(--bts-accent);
+            padding-left: 20px;
+        }
+
+        .nav-sidebar a.active-tab {
+            background: var(--bts-accent);
+            color: var(--purple-main);
+            border-left-color: #fff;
+        }
+
+        /* CONTENEDOR PRINCIPAL (LADO DERECHO) */
+        .main-content {
+            padding: 40px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        .header-section {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        .header-section h1 {
+            margin: 0;
+            color: #fff;
+            font-size: 2.2rem;
+        }
+
+        .header-section p {
+            margin: 5px 0 0 0;
+            color: var(--bts-accent);
+            font-size: 1.05rem;
+        }
+
+        /* REJILLA DE MIEMBROS */
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .member-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .member-card:hover {
+            border-color: var(--bts-accent);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(191, 148, 255, 0.1);
+        }
+
+        .member-name {
+            font-size: 1.5rem;
+            color: #fff;
+            margin: 0 0 5px 0;
+            font-weight: 700;
+        }
+
+        .member-real-name {
+            font-size: 0.85rem;
+            color: #a496bd;
+            margin: 0 0 15px 0;
+            font-style: italic;
+        }
+
+        /* Etiquetas de Líneas (Vocal / Rap) */
+        .line-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .vocal {
+            background-color: var(--vocal-tag);
+            color: #ffdaff;
+        }
+
+        .rap {
+            background-color: var(--rap-tag);
+            color: #daefff;
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .info-list li {
+            margin-bottom: 8px;
+            color: #d1c7e0;
+        }
+
+        .info-list strong {
+            color: var(--bts-accent);
+        }
+
+        /* SECCIÓN DE NOTAS DE BIAS */
+        .bias-section {
+            background: #110722;
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .bias-section h3 {
+            margin-top: 0;
+            color: var(--bts-accent);
+            text-transform: uppercase;
+            font-size: 1rem;
+        }
+
+        textarea {
+            width: 100%;
+            height: 90px;
+            background: #070210;
+            color: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px;
+            box-sizing: border-box;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--bts-accent);
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            body {
+                grid-template-columns: 1fr;
+            }
+            .nav-sidebar {
+                position: relative;
+                height: auto;
+                border-right: none;
+                border-bottom: 2px solid var(--purple-light);
+                padding: 20px 15px;
+            }
+            .main-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- BARRA LATERAL IZQUIERDA -->
+<div class="nav-sidebar">
+    <h2>MUNDO BTS</h2>
+    <a href="index.html" class="active-tab">✨ Inicio</a>
+    <a href="file:///C:/Users/lilia/Desktop/Brenda509/SOFIA%20NV%20PROYECTO/integrantes.html">💜 Integrantes</a>
+    <a href="file:///C:/Users/lilia/Desktop/Brenda509/SOFIA%20NV%20PROYECTO/album.html">💿 Discografía</a>
+    <a href="file:///C:/Users/lilia/Desktop/Brenda509/SOFIA%20NV%20PROYECTO/conciertos.html">🗺️ Conciertos</a>
+    <a href="file:///C:/Users/lilia/Desktop/Brenda509/SOFIA%20NV%20PROYECTO/mercancia.html">🛍️ Tienda Oficial</a>
+</div>
+
+<!-- CONTENIDO PRINCIPAL -->
+<div class="main-content">
+    
+    <div class="header-section">
+        <h1>Perfiles de los Integrantes</h1>
+        <p>Conoce detalladamente las posiciones, datos clave y roles de los 7 miembros de la alineación.</p>
+    </div>
+
+    <!-- Rejilla con las 7 tarjetas -->
+    <div class="members-grid">
+        
+        <!-- RM -->
+        <div class="member-card">
+            <span class="line-tag rap">Rap Line</span>
+            <h2 class="member-name">RM</h2>
+            <p class="member-real-name">Kim Nam-joon</p>
+            <ul class="info-list">
+                <li><strong>Posición:</strong> Líder, Rapero Principal.</li>
+                <li><strong>Fecha de Nacimiento:</strong> 12 de Septiembre de 1994.</li>
+                <li><strong>Habilidad Clave:</strong> Producción musical, composición lírica y portavoz bilingüe global.</li>
+            </ul>
+        </div>
+
+        <!-- Jin -->
+        <div class="member-card">
+            <span class="line-tag vocal">Vocal Line</span>
+            <h2 class="member-name">Jin</h2>
+            <p class="member-real-name">Kim Seok-jin</p>
+            <ul class="info-list">
+                <li><strong>Posición:</strong> Vocalista, Visual.</li>
+                <li><strong>Fecha de Nacimiento:</strong> 4 de Diciembre de 1992.</li>
+                <li><strong>Habilidad Clave:</strong> Estabilidad vocal en notas altas (*silver voice*) y carisma escénico.</li>
+            </ul>
+        </div>
+
+        <!-- SUGA -->
+        <div class="member-card">
+            <span class="line-tag rap">Rap Line</span>
+            <h2 class="member-name">SUGA</h2>
+            <p class="member-real-name">Min Yoon-gi</p>
+            <ul class="info-list">
+                <li><strong>Posición:</strong> Rapero de Soporte, Productor.</li>
+                <li><strong>Fecha de Nacimiento:</strong> 9 de Marzo de 1993.</li>
+                <li><strong>Habilidad Clave:</strong> Composición veloz, piano y un portafolio masivo de producción externa.</li>
+            </ul>
+        </div>
+
+        <!-- j-hope -->
+        <div class="member-card">
+            <span class="line-tag rap">Rap Line</span>
+            <h2 class="member-name">j-hope</h2>
+            <p class="member-real-name">Jung Ho-seok</p>
+            <ul class="info-list">
+                <li><strong>Posición:</strong> Bailarín Principal, Rapero.</li>
+                <li><strong>Fecha de Nacimiento:</strong> 18 de Febrero de 1994.</li>
+                <li><strong>Habilidad Clave:</strong> Dirección de coreografías, Street Dance e increíble presencia escénica.</li>
+            </ul>
+        </div>
+
+        <!-- Jimin -->
+        <div class="member-card">
+            <span class="line-tag vocal">Vocal Line</span>
+            <h2 class="member-name">Jimin</h2>
+            <p class="member-real-name">Park Ji-min</p>
+            <ul class="info-list">
+                <li><strong>Posición:</strong> Bailarín Principal, Vocalista Lead.</li>
+                <li><strong>Fecha de Nacimiento:</strong> 13 de Octubre de 1995.</li>
+                <li><strong>Habilidad Clave:</strong> Danza contemporánea, falsetes vocales fluidos y gran expresividad.</li>
+            </ul>
+        </div>
+
+        <!-- V -->
+        <div class="member-card">
+            <span class="line-tag vocal">Vocal Line</span>
+            <h2 class="member-name">V</h2>
+            <p class="member-real-name">Kim Tae-hyung</p>
+            <ul class="info-list">
+                <li><strong>Posición:</strong> Vocalista, Bailarín, Visual.</li>
+                <li><strong>Fecha de Nacimiento:</strong> 30 de Diciembre de 1995.</li>
+                <li><strong>Habilidad Clave:</strong> Tono vocal barítono profundo, expresiones magnéticas y dirección de arte.</li>
+            </ul>
+        </div>
+
+        <!-- Jung Kook -->
+        <div class="member-card">
+            <span class="line-tag vocal">Vocal Line</span>
+            <h2 class="member-name">Jung Kook</h2>
+            <p class="member-real-name">Jeon Jung-kook</p>
+            <ul class="info-list">
+                <li><strong>Posición:</strong> Vocalista Principal, Centro, Bailarín.</li>
+                <li><strong>Fecha de Nacimiento:</strong> 1 de Septiembre de 1997.</li>
+                <li><strong>Habilidad Clave:</strong> El "Golden Maknae", excelente desempeño en canto estable, rap y baile físico.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- Espacio interactivo de almacenamiento de anotaciones personales -->
+    <div class="bias-section">
+        <h3>Análisis Personal y Favoritos (Biases):</h3>
+        <textarea id="bts-members-notes" placeholder="Anota aquí datos adicionales, tus canciones solistas preferidas de cada uno o quién es tu 'bias' y 'bias wrecker'..."></textarea>
+    </div>
+
+</div>
+
+<script>
+    // Persistencia de notas locales para la página de integrantes
+    const membersNotesTextarea = document.getElementById('bts-members-notes');
+    membersNotesTextarea.value = localStorage.getItem('bts_members_notes') || '';
+    membersNotesTextarea.addEventListener('input', () => {
+        localStorage.setItem('bts_members_notes', membersNotesTextarea.value);
+    });
+</script>
+
+</body>
+</html>

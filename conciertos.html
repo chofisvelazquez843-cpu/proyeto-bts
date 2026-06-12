@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTS Archive - Conciertos 🗺️</title>
+    <style>
+        :root {
+            --purple-main: #1c0a35;
+            --purple-light: #3d1b6d;
+            --bts-accent: #bf94ff;
+            --text-light: #f5f5f5;
+            --bg-dark: #0a0314;
+            --card-bg: #140b24;
+            --border-color: #2a164d;
+            --tour-tag-bg: #1b2447;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 100vh;
+        }
+
+        /* MENÚ LATERAL IZQUIERDO */
+        .nav-sidebar {
+            background-color: var(--purple-main);
+            border-right: 2px solid var(--purple-light);
+            padding: 30px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .nav-sidebar h2 {
+            color: var(--bts-accent);
+            font-size: 1.2rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--purple-light);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .nav-sidebar a {
+            text-decoration: none;
+            color: #b0a2c7;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-sidebar a:hover {
+            color: #fff;
+            background: var(--purple-light);
+            border-left-color: var(--bts-accent);
+            padding-left: 20px;
+        }
+
+        .nav-sidebar a.active-tab {
+            background: var(--bts-accent);
+            color: var(--purple-main);
+            border-left-color: #fff;
+        }
+
+        /* CONTENEDOR PRINCIPAL (LADO DERECHO) */
+        .main-content {
+            padding: 40px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        .header-section {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        .header-section h1 {
+            margin: 0;
+            color: #fff;
+            font-size: 2.2rem;
+        }
+
+        .header-section p {
+            margin: 5px 0 0 0;
+            color: var(--bts-accent);
+            font-size: 1.05rem;
+        }
+
+        /* CUADRÍCULA DE TOURS */
+        .tours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .tour-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tour-card:hover {
+            border-color: var(--bts-accent);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(191, 148, 255, 0.1);
+        }
+
+        .tour-tag {
+            align-self: flex-start;
+            background-color: var(--tour-tag-bg);
+            color: #bfa5ff;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: 1px solid var(--border-color);
+            margin-bottom: 15px;
+        }
+
+        .tour-title {
+            font-size: 1.35rem;
+            color: #fff;
+            margin: 0 0 5px 0;
+            font-weight: 700;
+        }
+
+        .tour-date {
+            font-size: 0.85rem;
+            color: #a496bd;
+            margin: 0 0 15px 0;
+        }
+
+        .tour-info {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #d1c7e0;
+        }
+
+        .tour-info ul {
+            padding-left: 20px;
+            margin: 8px 0 0 0;
+        }
+
+        .tour-info strong {
+            color: var(--bts-accent);
+        }
+
+        /* SECCIÓN DE NOTAS DE CONCIERTOS */
+        .concerts-notes-section {
+            background: #110722;
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .concerts-notes-section h3 {
+            margin-top: 0;
+            color: var(--bts-accent);
+            text-transform: uppercase;
+            font-size: 1rem;
+        }
+
+        textarea {
+            width: 100%;
+            height: 90px;
+            background: #070210;
+            color: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px;
+            box-sizing: border-box;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--bts-accent);
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            body {
+                grid-template-columns: 1fr;
+            }
+            .nav-sidebar {
+                position: relative;
+                height: auto;
+                border-right: none;
+                border-bottom: 2px solid var(--purple-light);
+                padding: 20px 15px;
+            }
+            .main-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- BARRA LATERAL IZQUIERDA -->
+<div class="nav-sidebar">
+    <h2>MUNDO BTS</h2>
+   <a href="index.html" class="active-tab">✨ Inicio</a>
+    <a href="file:///C:/Users/lilia/Desktop/Brenda509/SOFIA%20NV%20PROYECTO/integrantes.html">💜 Integrantes</a>
+    <a href="file:///C:/Users/lilia/Desktop/Brenda509/SOFIA%20NV%20PROYECTO/album.html">💿 Discografía</a>
+    <a href="file:///C:/Users/lilia/Desktop/Brenda509/SOFIA%20NV%20PROYECTO/conciertos.html">🗺️ Conciertos</a>
+    <a href="file:///C:/Users/lilia/Desktop/Brenda509/SOFIA%20NV%20PROYECTO/mercancia.html">🛍️ Tienda Oficial</a>
+</div>
+
+<!-- CONTENIDO PRINCIPAL -->
+<div class="main-content">
+    
+    <div class="header-section">
+        <h1>Giras Mundiales e Hitos</h1>
+        <p>Un repaso por los grandes escenarios e históricos estadios que BTS ha conquistado a nivel global.</p>
+    </div>
+
+    <!-- Rejilla de Conciertos -->
+    <div class="tours-grid">
+        
+        <!-- Tour 1: The Red Bullet -->
+        <div class="tour-card">
+            <div>
+                <span class="tour-tag">Primera Gira Mundial</span>
+                <h2 class="tour-title">The Red Bullet Tour</h2>
+                <p class="tour-date">2014 - 2015 • Asia, América del Sur, América del Norte</p>
+                <div class="tour-info">
+                    Su primer concierto en solitario enfocado en la trilogía escolar. Sirvió para conectar por primera vez cara a cara con las primeras bases internacionales de Army.
+                    <ul>
+                        <li><strong>Canción de Apertura:</strong> N.O</li>
+                        <li><strong>Estadios/Recintos Clave:</strong> AX-Korea (Seúl), Teatro Auditorio (Chicago).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tour 2: The Wings Tour -->
+        <div class="tour-card">
+            <div>
+                <span class="tour-tag">Consolidación Internacional</span>
+                <h2 class="tour-title">The Wings Tour</h2>
+                <p class="tour-date">2017 • 40 Conciertos en 12 Países</p>
+                <div class="tour-info">
+                    La ambiciosa gira conceptual donde cada integrante presentaba sus performances individuales de forma teatral. Las entradas se agotaron en minutos en arenas globales.
+                    <ul>
+                        <li><strong>Canción de Apertura:</strong> Not Today</li>
+                        <li><strong>Estadios/Recintos Clave:</strong> Gocheok Sky Dome (Seúl), Prudential Center (EE.UU.), Movistar Arena (Chile).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tour 3: Love Yourself -->
+        <div class="tour-card">
+            <div>
+                <span class="tour-tag">Era de Estadios</span>
+                <h2 class="tour-title">Love Yourself World Tour</h2>
+                <p class="tour-date">2018 - 2019 • Gira Mundial Masiva</p>
+                <div class="tour-info">
+                    El tour que los colocó definitivamente en la cima de la industria global. Marcaron récords absolutos llenando estadios deportivos enteros en múltiples continentes.
+                    <ul>
+                        <li><strong>Canción de Apertura:</strong> IDOL</li>
+                        <li><strong>Estadios/Recintos Clave:</strong> Citi Field (Nueva York), Wembley Stadium (Londres), Tokyo Dome (Japón).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tour 4: PTD ON STAGE -->
+        <div class="tour-card">
+            <div>
+                <span class="tour-tag">El Gran Reencuentro</span>
+                <h2 class="tour-title">Permission to Dance ON STAGE</h2>
+                <p class="tour-date">2021 - 2022 • Conciertos de Estadio Especiales</p>
+                <div class="tour-info">
+                    Una serie de conciertos de alta escala organizados tras el periodo de restricciones globales. Destacó por no incluir canciones solistas, enfocándose al 100% en los 7 juntos.
+                    <ul>
+                        <li><strong>Canción de Apertura:</strong> ON</li>
+                        <li><strong>Estadios/Recintos Clave:</strong> SoFi Stadium (Los Ángeles), Allegiant Stadium (Las Vegas), Estadio Olímpico de Seúl.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Espacio interactivo de almacenamiento de experiencias de conciertos -->
+    <div class="concerts-notes-section">
+        <h3>Mi Bitácora de Conciertos y Eventos en Vivo:</h3>
+        <textarea id="bts-concerts-notes" placeholder="Anota aquí si has ido a algún concierto, qué transmisiones en vivo has visto (como el de Busan), o cuáles canciones sueñas con escuchar en vivo alguna vez..."></textarea>
+    </div>
+
+</div>
+
+<script>
+    // Persistencia de notas locales para la página de conciertos
+    const concertsNotesTextarea = document.getElementById('bts-concerts-notes');
+    concertsNotesTextarea.value = localStorage.getItem('bts_concerts_notes') || '';
+    concertsNotesTextarea.addEventListener('input', () => {
+        localStorage.setItem('bts_concerts_notes', concertsNotesTextarea.value);
+    });
+</script>
+
+</body>
+</html>

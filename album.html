@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTS Archive - Discografía 💿</title>
+    <style>
+        :root {
+            --purple-main: #1c0a35;
+            --purple-light: #3d1b6d;
+            --bts-accent: #bf94ff;
+            --text-light: #f5f5f5;
+            --bg-dark: #0a0314;
+            --card-bg: #140b24;
+            --border-color: #2a164d;
+            --era-tag-bg: #22143d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 100vh;
+        }
+
+        /* MENÚ LATERAL IZQUIERDO */
+        .nav-sidebar {
+            background-color: var(--purple-main);
+            border-right: 2px solid var(--purple-light);
+            padding: 30px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .nav-sidebar h2 {
+            color: var(--bts-accent);
+            font-size: 1.2rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--purple-light);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .nav-sidebar a {
+            text-decoration: none;
+            color: #b0a2c7;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-sidebar a:hover {
+            color: #fff;
+            background: var(--purple-light);
+            border-left-color: var(--bts-accent);
+            padding-left: 20px;
+        }
+
+        .nav-sidebar a.active-tab {
+            background: var(--bts-accent);
+            color: var(--purple-main);
+            border-left-color: #fff;
+        }
+
+        /* CONTENEDOR PRINCIPAL (LADO DERECHO) */
+        .main-content {
+            padding: 40px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        .header-section {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        .header-section h1 {
+            margin: 0;
+            color: #fff;
+            font-size: 2.2rem;
+        }
+
+        .header-section p {
+            margin: 5px 0 0 0;
+            color: var(--bts-accent);
+            font-size: 1.05rem;
+        }
+
+        /* CUADRÍCULA DE ÁLBUMES */
+        .albums-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .album-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .album-card:hover {
+            border-color: var(--bts-accent);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(191, 148, 255, 0.1);
+        }
+
+        .album-era-tag {
+            align-self: flex-start;
+            background-color: var(--era-tag-bg);
+            color: var(--bts-accent);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: 1px solid var(--border-color);
+            margin-bottom: 15px;
+        }
+
+        .album-title {
+            font-size: 1.4rem;
+            color: #fff;
+            margin: 0 0 5px 0;
+            font-weight: 700;
+        }
+
+        .album-year {
+            font-size: 0.85rem;
+            color: #a496bd;
+            margin: 0 0 15px 0;
+        }
+
+        .album-info {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #d1c7e0;
+        }
+
+        .album-info ul {
+            padding-left: 20px;
+            margin: 8px 0 0 0;
+        }
+
+        .album-info strong {
+            color: var(--bts-accent);
+        }
+
+        /* SECCIÓN DE NOTAS DE REPRODUCCIÓN */
+        .playlist-section {
+            background: #110722;
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .playlist-section h3 {
+            margin-top: 0;
+            color: var(--bts-accent);
+            text-transform: uppercase;
+            font-size: 1rem;
+        }
+
+        textarea {
+            width: 100%;
+            height: 90px;
+            background: #070210;
+            color: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px;
+            box-sizing: border-box;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--bts-accent);
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            body {
+                grid-template-columns: 1fr;
+            }
+            .nav-sidebar {
+                position: relative;
+                height: auto;
+                border-right: none;
+                border-bottom: 2px solid var(--purple-light);
+                padding: 20px 15px;
+            }
+            .main-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- BARRA LATERAL IZQUIERDA -->
+<div class="nav-sidebar">
+    <h2>MUNDO BTS</h2>
+   <a href="index.html" class="active-tab">✨ Inicio</a>
+    <a href="file:///C:/Users/lilia/Desktop/Brenda509/SOFIA%20NV%20PROYECTO/integrantes.html">💜 Integrantes</a>
+    <a href="file:///C:/Users/lilia/Desktop/Brenda509/SOFIA%20NV%20PROYECTO/album.html">💿 Discografía</a>
+    <a href="file:///C:/Users/lilia/Desktop/Brenda509/SOFIA%20NV%20PROYECTO/conciertos.html">🗺️ Conciertos</a>
+    <a href="file:///C:/Users/lilia/Desktop/Brenda509/SOFIA%20NV%20PROYECTO/mercancia.html">🛍️ Tienda Oficial</a>
+</div>
+
+<!-- CONTENIDO PRINCIPAL -->
+<div class="main-content">
+    
+    <div class="header-section">
+        <h1>Catálogo Discográfico</h1>
+        <p>Explora los álbumes y eras más representativas del crecimiento musical del grupo.</p>
+    </div>
+
+    <!-- Rejilla de Álbumes -->
+    <div class="albums-grid">
+        
+        <!-- Álbum 1: Dark & Wild -->
+        <div class="album-card">
+            <div>
+                <span class="album-era-tag">Era Escuela / Hip-Hop</span>
+                <h2 class="album-title">Dark & Wild</h2>
+                <p class="album-year">Agosto, 2014 • Primer Álbum de Estudio</p>
+                <div class="album-info">
+                    El primer larga duración consolidó su sonido base enfocado en el Hip-Hop y R&B rudo de la vieja escuela. 
+                    <ul>
+                        <li><strong>Sencillo Principal:</strong> Danger</li>
+                        <li><strong>Canciones Clave:</strong> War of Hormone, Let Me Know.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Álbum 2: HYYH -->
+        <div class="album-card">
+            <div>
+                <span class="album-era-tag">Era de la Juventud</span>
+                <h2 class="album-title">The Most Beautiful Moment in Life</h2>
+                <p class="album-year">2015 - 2016 • Trilogía HYYH</p>
+                <div class="album-info">
+                    La era que disparó su popularidad. Marcó el inicio del universo ficticio interconectado (BU) y exploró la melancolía y el dolor de la juventud.
+                    <ul>
+                        <li><strong>Sencillos Principales:</strong> I Need U, Run, Fire</li>
+                        <li><strong>Canciones Clave:</strong> Dope, Save ME, Epilogue: Young Forever.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Álbum 3: Wings -->
+        <div class="album-card">
+            <div>
+                <span class="album-era-tag">Era Tentación / Arte</span>
+                <h2 class="album-title">Wings / You Never Walk Alone</h2>
+                <p class="album-year">Octubre, 2016 • Álbum de Estudio / Repackage</p>
+                <div class="album-info">
+                    Inspirado en la literatura de Hermann Hesse (*Demian*). Introdujo canciones en solitario para cada miembro y una estética teatral de alta costura.
+                    <ul>
+                        <li><strong>Sencillos Principales:</strong> Blood Sweat & Tears, Spring Day</li>
+                        <li><strong>Canciones Clave:</strong> Lie, First Love, Awake, Not Today.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Álbum 4: Love Yourself -->
+        <div class="album-card">
+            <div>
+                <span class="album-era-tag">Era Amor Propio</span>
+                <h2 class="album-title">Saga Love Yourself (Her, Tear, Answer)</h2>
+                <p class="album-year">2017 - 2018 • Trilogía Conceptual</p>
+                <div class="album-info">
+                    Campaña masiva global sobre las fases del amor: el enamoramiento, la pérdida y la aceptación de uno mismo como la clave fundamental.
+                    <ul>
+                        <li><strong>Sencillos Principales:</strong> DNA, Fake Love, Idol</li>
+                        <li><strong>Canciones Clave:</strong> Mic Drop (Remix), The Truth Untold, Answer: Love Myself.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Álbum 5: Map of the Soul -->
+        <div class="album-card">
+            <div>
+                <span class="album-era-tag">Era de la Psique</span>
+                <h2 class="album-title">Map of the Soul: 7</h2>
+                <p class="album-year">Febrero, 2020 • Álbum de Estudio</p>
+                <div class="album-info">
+                    Un viaje introspectivo basado en la psicología junguiana, celebrando sus siete años de carrera y analizando sus luces y sombras.
+                    <ul>
+                        <li><strong>Sencillos Principales:</strong> Boy With Luv, ON</li>
+                        <li><strong>Canciones Clave:</strong> Black Swan, We are Bulletproof: the Eternal.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Álbum 6: Proof -->
+        <div class="album-card">
+            <div>
+                <span class="album-era-tag">Era Antología</span>
+                <h2 class="album-title">Proof</h2>
+                <p class="album-year">Junio, 2022 • Álbum Antología de 3 CDs</p>
+                <div class="album-info">
+                    Una masiva recopilación que repasa su historia musical, incluyendo pistas remasterizadas, demos inéditos y canciones nuevas de agradecimiento.
+                    <ul>
+                        <li><strong>Sencillo Principal:</strong> Yet To Come (The Most Beautiful Moment)</li>
+                        <li><strong>Canciones Clave:</strong> Run BTS, For Youth, Born Singer.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Espacio interactivo de almacenamiento de canciones favoritas -->
+    <div class="playlist-section">
+        <h3>Mi Top de Canciones y Álbumes Favoritos:</h3>
+        <textarea id="bts-albums-notes" placeholder="Escribe aquí tu tracklist ideal, cuáles canciones te hacen llorar o tus récords personales de reproducción..."></textarea>
+    </div>
+
+</div>
+
+<script {safe}>
+    // Persistencia de notas locales para la página de discografía
+    const albumsNotesTextarea = document.getElementById('bts-albums-notes');
+    albumsNotesTextarea.value = localStorage.getItem('bts_albums_notes') || '';
+    albumsNotesTextarea.addEventListener('input', () => {
+        localStorage.setItem('bts_albums_notes', albumsNotesTextarea.value);
+    });
+</script>
+
+</body>
+</html>

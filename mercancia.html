@@ -1,0 +1,319 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTS Archive - Mercancía 🛍️</title>
+    <style>
+        :root {
+            --purple-main: #1c0a35;
+            --purple-light: #3d1b6d;
+            --bts-accent: #bf94ff;
+            --text-light: #f5f5f5;
+            --bg-dark: #0a0314;
+            --card-bg: #140b24;
+            --border-color: #2a164d;
+            --merch-tag-bg: #401944;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 100vh;
+        }
+
+        /* MENÚ LATERAL IZQUIERDO */
+        .nav-sidebar {
+            background-color: var(--purple-main);
+            border-right: 2px solid var(--purple-light);
+            padding: 30px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .nav-sidebar h2 {
+            color: var(--bts-accent);
+            font-size: 1.2rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--purple-light);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        .nav-sidebar a {
+            text-decoration: none;
+            color: #b0a2c7;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-sidebar a:hover {
+            color: #fff;
+            background: var(--purple-light);
+            border-left-color: var(--bts-accent);
+            padding-left: 20px;
+        }
+
+        .nav-sidebar a.active-tab {
+            background: var(--bts-accent);
+            color: var(--purple-main);
+            border-left-color: #fff;
+        }
+
+        /* CONTENEDOR PRINCIPAL (LADO DERECHO) */
+        .main-content {
+            padding: 40px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        .header-section {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        .header-section h1 {
+            margin: 0;
+            color: #fff;
+            font-size: 2.2rem;
+        }
+
+        .header-section p {
+            margin: 5px 0 0 0;
+            color: var(--bts-accent);
+            font-size: 1.05rem;
+        }
+
+        /* REJILLA DE PRODUCTOS (MERCANCÍA) */
+        .merch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .merch-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .merch-card:hover {
+            border-color: var(--bts-accent);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(191, 148, 255, 0.1);
+        }
+
+        .merch-tag {
+            align-self: flex-start;
+            background-color: var(--merch-tag-bg);
+            color: #ffc4fd;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: 1px solid var(--border-color);
+            margin-bottom: 15px;
+        }
+
+        .merch-title {
+            font-size: 1.35rem;
+            color: #fff;
+            margin: 0 0 8px 0;
+            font-weight: 700;
+        }
+
+        .merch-info {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #d1c7e0;
+        }
+
+        .merch-info ul {
+            padding-left: 20px;
+            margin: 8px 0 0 0;
+        }
+
+        .merch-info strong {
+            color: var(--bts-accent);
+        }
+
+        /* SECCIÓN DE WISHLIST */
+        .wishlist-section {
+            background: #110722;
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .wishlist-section h3 {
+            margin-top: 0;
+            color: var(--bts-accent);
+            text-transform: uppercase;
+            font-size: 1rem;
+        }
+
+        textarea {
+            width: 100%;
+            height: 90px;
+            background: #070210;
+            color: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px;
+            box-sizing: border-box;
+            font-family: inherit;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--bts-accent);
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            body {
+                grid-template-columns: 1fr;
+            }
+            .nav-sidebar {
+                position: relative;
+                height: auto;
+                border-right: none;
+                border-bottom: 2px solid var(--purple-light);
+                padding: 20px 15px;
+            }
+            .main-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- BARRA LATERAL IZQUIERDA -->
+<div class="nav-sidebar">
+    <h2>MUNDO BTS</h2>
+<a href="index.html" class="active-tab">✨ Inicio</a>
+    <a href="file:///C:/Users/lilia/Desktop/Brenda509/SOFIA%20NV%20PROYECTO/integrantes.html">💜 Integrantes</a>
+    <a href="file:///C:/Users/lilia/Desktop/Brenda509/SOFIA%20NV%20PROYECTO/album.html">💿 Discografía</a>
+    <a href="file:///C:/Users/lilia/Desktop/Brenda509/SOFIA%20NV%20PROYECTO/conciertos.html">🗺️ Conciertos</a>
+    <a href="file:///C:/Users/lilia/Desktop/Brenda509/SOFIA%20NV%20PROYECTO/mercancia.html">🛍️ Tienda Oficial</a>
+</div>
+
+<!-- CONTENIDO PRINCIPAL -->
+<div class="main-content">
+    
+    <div class="header-section">
+        <h1>Coleccionables y Mercancía Oficial</h1>
+        <p>Catálogo técnico de los artículos e insignias más representativos del universo de Army.</p>
+    </div>
+
+    <!-- Rejilla de Productos -->
+    <div class="merch-grid">
+        
+        <!-- Producto 1: Army Bomb -->
+        <div class="merch-card">
+            <div>
+                <span class="merch-tag">Elemento Indispensable</span>
+                <h2 class="merch-title">Official Lightstick: Army Bomb</h2>
+                <p class="merch-info">
+                    La linterna oficial del grupo, diseñada para sincronizarse por Bluetooth dentro de los estadios y cambiar de color al ritmo de las coreografías.
+                    <ul>
+                        <li><strong>Versiones Clave:</strong> Ver. 3, SE (Special Edition) y la versión interactiva sincronizable con apps móviles.</li>
+                        <li><strong>Propósito:</strong> Crear los icónicos "Océanos Morados" durante los espectáculos en vivo.</li>
+                    </ul>
+                </p>
+            </div>
+        </div>
+
+        <!-- Producto 2: BT21 -->
+        <div class="merch-card">
+            <div>
+                <span class="merch-tag">Colaboración Line Friends</span>
+                <h2 class="merch-title">Personajes BT21</h2>
+                <p class="merch-info">
+                    Una colección de personajes caricaturizados creados e ideados directamente por los propios miembros de BTS en colaboración con Line Friends.
+                    <ul>
+                        <li><strong>Modelos:</strong> Koya (RM), RJ (Jin), Shooky (SUGA), Mang (j-hope), Chimmy (Jimin), Tata (V), Cooky (Jung Kook) y Van (Army).</li>
+                        <li><strong>Artículos:</strong> Peluches, ropa, papelería y accesorios tecnológicos de uso diario.</li>
+                    </ul>
+                </p>
+            </div>
+        </div>
+
+        <!-- Producto 3: Álbumes Físicos -->
+        <div class="merch-card">
+            <div>
+                <span class="merch-tag">Coleccionable Musical</span>
+                <h2 class="merch-title">Álbumes y Photocards</h2>
+                <p class="merch-info">
+                    Las ediciones físicas destacan por incluir empaques masivos con libros de fotos de alta calidad, pósteres, calcomanías y las codiciadas tarjetas coleccionables de los integrantes.
+                    <ul>
+                        <li><strong>Mecánica Especial:</strong> Las *photocards* se incluyen al azar, lo que genera un gran mercado global de intercambio entre coleccionistas.</li>
+                        <li><strong>Ediciones Premium:</strong> Cajas recopilatorias como *Proof (Collector's Edition)*.</li>
+                    </ul>
+                </p>
+            </div>
+        </div>
+
+        <!-- Producto 4: Memories -->
+        <div class="merch-card">
+            <div>
+                <span class="merch-tag">Cápsula del Tiempo Anual</span>
+                <h2 class="merch-title">BTS Memories Boxsets</h2>
+                <p class="merch-info">
+                    Paquetes masivos en formato físico (DVD o Blu-ray) lanzados al final de cada año que recopilan cientos de horas de material inédito detrás de escena de sus giras mundiales.
+                    <ul>
+                        <li><strong>Contenido:</strong> Detrás de cámaras de grabaciones de videos musicales, conciertos completos y libros de fotos con cronologías detalladas.</li>
+                    </ul>
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Espacio interactivo de almacenamiento de la lista de deseos -->
+    <div class="wishlist-section">
+        <h3>Mi Lista de Deseos (Wishlist de Coleccionables):</h3>
+        <textarea id="bts-merch-notes" placeholder="Anota aquí qué álbumes te faltan por comprar, qué photocards estás buscando intercambiar, o qué peluches de BT21 quieres conseguir próximamente..."></textarea>
+    </div>
+
+</div>
+
+<script>
+    // Persistencia de notas locales para la página de mercancía
+    const merchNotesTextarea = document.getElementById('bts-merch-notes');
+    merchNotesTextarea.value = localStorage.getItem('bts_merch_notes') || '';
+    merchNotesTextarea.addEventListener('input', () => {
+        localStorage.setItem('bts_merch_notes', merchNotesTextarea.value);
+    });
+</script>
+
+</body>
+</html>
